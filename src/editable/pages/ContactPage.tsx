@@ -1,78 +1,119 @@
 'use client'
 
-import { Building2, FileText, Image as ImageIcon, Mail, MapPin, Phone, Sparkles, Bookmark } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowUpRight, Mail, MapPin, MessageCircle, ShieldCheck, Sparkles } from 'lucide-react'
+import { SITE_CONFIG } from '@/lib/site-config'
 import { pagesContent } from '@/editable/content/pages.content'
-import { getFactoryState } from '@/design/factory/get-factory-state'
-import { getProductKind } from '@/design/factory/get-product-kind'
 import { EditableContactLeadForm } from '@/editable/components/EditableContactLeadForm'
 import { EditableSiteShell } from '@/editable/shell/EditableSiteShell'
+import { EditableReveal } from '@/editable/shell/EditableReveal'
+import { classifiedDisplayLabel, marketplaceMemberLabel } from '@/editable/content/global.content'
 
-const tone = {
-  shell: 'bg-[var(--slot4-page-bg)] text-[var(--slot4-page-text)]',
-  panel: 'border border-[var(--editable-border)] bg-[var(--slot4-surface-bg)]',
-  soft: 'border border-[var(--editable-border)] bg-[var(--slot4-panel-bg)]',
-  muted: 'text-[var(--slot4-muted-text)]',
-  action: 'bg-[var(--slot4-accent-fill)] text-[var(--slot4-on-accent)] hover:opacity-90',
-}
-
-function getLanes(kind: ReturnType<typeof getProductKind>) {
-  if (kind === 'directory') {
-    return [
-      { icon: Building2, title: 'Business onboarding', body: 'Add listings, verify operational details, and bring your business surface live quickly.' },
-      { icon: Phone, title: 'Partnership support', body: 'Talk through bulk publishing, local growth, and operational setup questions.' },
-      { icon: MapPin, title: 'Coverage requests', body: 'Need a new geography or category lane? We can shape the directory around it.' },
-    ]
-  }
-  if (kind === 'editorial') {
-    return [
-      { icon: FileText, title: 'Editorial submissions', body: 'Pitch essays, columns, and long-form ideas that fit the publication.' },
-      { icon: Mail, title: 'Newsletter partnerships', body: 'Coordinate sponsorships, collaborations, and issue-level campaigns.' },
-      { icon: Sparkles, title: 'Contributor support', body: 'Get help with voice, formatting, and publication workflow questions.' },
-    ]
-  }
-  if (kind === 'visual') {
-    return [
-      { icon: ImageIcon, title: 'Creator collaborations', body: 'Discuss gallery launches, creator features, and visual campaigns.' },
-      { icon: Sparkles, title: 'Licensing and use', body: 'Reach out about usage rights, commercial requests, and visual partnerships.' },
-      { icon: Mail, title: 'Media kits', body: 'Request creator decks, editorial support, or visual feature placement.' },
-    ]
-  }
-  return [
-    { icon: Bookmark, title: 'Collection submissions', body: 'Suggest resources, boards, and links that deserve a place in the library.' },
-    { icon: Mail, title: 'Resource partnerships', body: 'Coordinate curation projects, reference pages, and link programs.' },
-    { icon: Sparkles, title: 'Curator support', body: 'Need help organizing shelves, collections, or profile-connected boards?' },
-  ]
-}
+const lanes = [
+  {
+    icon: MessageCircle,
+    title: 'Support for buyers & sellers',
+    body: `Questions about a specific listing, a seller, or your own posts on ${classifiedDisplayLabel}? We answer within one working day.`,
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Trust & safety',
+    body: `Report a listing, dispute a transaction, or flag suspicious activity. Every ticket is reviewed by a real ${SITE_CONFIG.name} human.`,
+  },
+  {
+    icon: Sparkles,
+    title: 'Partnerships & press',
+    body: `Sponsorships, category takeovers, editorial spotlights and community programs for ${marketplaceMemberLabel.toLowerCase()}.`,
+  },
+]
 
 export default function ContactPage() {
-  const { recipe } = getFactoryState()
-  const productKind = getProductKind(recipe)
-  const lanes = getLanes(productKind)
-
   return (
-    <EditableSiteShell className={tone.shell}>
-      <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <section className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--slot4-accent)]">{pagesContent.contact.eyebrow}</p>
-            <h1 className="editable-display mt-4 text-5xl font-semibold tracking-[-0.02em]">{pagesContent.contact.title}</h1>
-            <p className={`mt-5 max-w-2xl text-sm leading-8 ${tone.muted}`}>{pagesContent.contact.description}</p>
-            <div className="mt-8 space-y-4">
-              {lanes.map((lane) => (
-                <div key={lane.title} className={`rounded-sm p-5 ${tone.soft}`}>
-                  <lane.icon className="h-5 w-5 text-[var(--slot4-accent)]" />
-                  <h2 className="editable-display mt-3 text-xl font-semibold">{lane.title}</h2>
-                  <p className={`mt-2 text-sm leading-7 ${tone.muted}`}>{lane.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className={`rounded-sm p-7 ${tone.panel}`}>
-            <h2 className="editable-display text-2xl font-semibold">{pagesContent.contact.formTitle}</h2>
-            <EditableContactLeadForm />
+    <EditableSiteShell>
+      <main className="bg-[var(--slot4-page-bg)] text-[var(--slot4-page-text)]">
+        {/* Hero */}
+        <section className="border-b border-[var(--editable-border)]">
+          <div className="mx-auto max-w-[var(--editable-container)] px-5 py-24 sm:px-8 sm:py-28 lg:px-10">
+            <EditableReveal index={0}>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--editable-border)] bg-[var(--slot4-surface-bg)] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--slot4-muted-text)]">
+                <Mail className="h-3.5 w-3.5 text-[var(--slot4-page-text)]" />
+                {pagesContent.contact.eyebrow}
+              </div>
+              <h1 className="editable-display editable-display-h1 mt-8 max-w-4xl">
+                {pagesContent.contact.title}
+              </h1>
+              <p className="mt-8 max-w-2xl text-[1.0625rem] leading-8 text-[var(--slot4-muted-text)]">
+                {pagesContent.contact.description}
+              </p>
+            </EditableReveal>
           </div>
         </section>
+
+        {/* Content */}
+        <section className="mx-auto max-w-[var(--editable-container)] px-5 py-24 sm:px-8 sm:py-28 lg:px-10">
+          <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+            <EditableReveal index={0}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--slot4-muted-text)]">
+                Reach the right lane
+              </p>
+              <h2 className="editable-display editable-display-h2 mt-5">
+                Tell us what you're working on. We'll route it.
+              </h2>
+              <div className="mt-10 grid gap-4">
+                {lanes.map((lane, i) => (
+                  <EditableReveal
+                    key={lane.title}
+                    index={i + 1}
+                    as="div"
+                    className="flex items-start gap-5 rounded-[1.5rem] border border-[var(--editable-border)] bg-[var(--slot4-surface-bg)] p-7"
+                  >
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--slot4-accent-fill)] text-[var(--slot4-page-text)]">
+                      <lane.icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <h3 className="editable-display text-lg font-semibold tracking-[-0.01em]">{lane.title}</h3>
+                      <p className="mt-2 text-[15px] leading-7 text-[var(--slot4-muted-text)]">{lane.body}</p>
+                    </div>
+                  </EditableReveal>
+                ))}
+              </div>
+              <div className="mt-10 flex flex-wrap gap-6 text-sm text-[var(--slot4-muted-text)]">
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-[var(--slot4-page-text)]" /> Remote-first, worldwide desk
+                </span>
+              </div>
+            </EditableReveal>
+
+            <EditableReveal index={1}>
+              <div className="rounded-[1.75rem] border border-[var(--editable-border)] bg-[var(--slot4-surface-bg)] p-8 sm:p-10">
+                <h2 className="editable-display text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
+                  {pagesContent.contact.formTitle}
+                </h2>
+                <p className="mt-3 text-sm text-[var(--slot4-muted-text)]">
+                  A real person on the {SITE_CONFIG.name} team replies to every message.
+                </p>
+                <div className="mt-8">
+                  <EditableContactLeadForm />
+                </div>
+              </div>
+            </EditableReveal>
+          </div>
+        </section>
+
+        {/* Closing band */}
+        <EditableReveal index={0} as="section" className="bg-[var(--slot4-warm)]">
+          <div className="mx-auto flex max-w-[var(--editable-container)] flex-col items-start gap-6 px-5 py-20 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-24 lg:px-10">
+            <p className="editable-display max-w-2xl text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-4xl">
+              Prefer to browse first? Every shelf is one click away.
+            </p>
+            <Link
+              href="/classified"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--slot4-page-text)] px-7 py-3.5 text-sm font-semibold text-[var(--slot4-accent-fill)] transition duration-500 hover:bg-[var(--slot4-accent-fill)] hover:text-[var(--slot4-page-text)]"
+            >
+              Browse {classifiedDisplayLabel} <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </EditableReveal>
       </main>
     </EditableSiteShell>
   )
