@@ -3,7 +3,16 @@
 // You CANNOT change the ad's shape/fit from here — that stays locked in
 // src/lib/ad-slots.ts, so the ad always displays correctly no matter what.
 
-import type { AdSkin } from '@/lib/ads/ad-frame'
+// Local type mirror of the AdSkin shape defined in the platform side — kept
+// inline so this file no longer imports outside the editable boundary. Update
+// both if the upstream shape changes.
+type AdSkin = {
+  radius?: string
+  border?: string
+  shadow?: string
+  background?: string
+  labelClassName?: string
+}
 
 // Site-wide default skin — tune to your brand.
 export const adSkin: AdSkin = {
