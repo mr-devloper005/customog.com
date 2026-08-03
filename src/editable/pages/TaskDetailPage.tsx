@@ -498,9 +498,7 @@ function ClassifiedDetail({ post, related }: { post: SitePost; related: SitePost
                 {website ? (
                   <div className="flex items-start gap-3 break-all text-[var(--tk-text)]">
                     <Globe2 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tk-muted)]" />
-                    <a href={website} target="_blank" rel="noreferrer" className="transition hover:text-[var(--tk-muted)]">
-                      {website.replace(/^https?:\/\//, '')}
-                    </a>
+                    <span>{website.replace(/^https?:\/\//, '')}</span>
                   </div>
                 ) : null}
               </div>
@@ -518,7 +516,6 @@ function ClassifiedDetail({ post, related }: { post: SitePost; related: SitePost
                   {(sellerName || '?').trim().charAt(0).toUpperCase()}
                 </div>
                 <div className="min-w-0">
-                  <p className="editable-display truncate text-lg font-medium tracking-[-0.02em]">{sellerName}</p>
                   <p className="mt-1 text-xs font-medium uppercase tracking-[0.16em] text-[var(--tk-muted)]">
                     {sellerRole}
                   </p>
@@ -674,7 +671,7 @@ function ProfileDetail({ post }: { post: SitePost }) {
   const identityRows = [
     role ? { icon: Award, label: 'Role', value: role } : null,
     location ? { icon: MapPin, label: 'Based', value: location } : null,
-    website ? { icon: Globe2, label: 'Site', value: website.replace(/^https?:\/\//, ''), href: website, external: true } : null,
+    website ? { icon: Globe2, label: 'Site', value: website.replace(/^https?:\/\//, '') } : null,
     email ? { icon: Mail, label: 'Email', value: email, href: `mailto:${email}` } : null,
     phone ? { icon: Phone, label: 'Phone', value: phone, href: `tel:${phone}` } : null,
   ].filter(Boolean) as Array<{ icon: typeof Award; label: string; value: string; href?: string; external?: boolean }>
@@ -800,7 +797,6 @@ function ProfileDetail({ post }: { post: SitePost }) {
           <EditableReveal index={1} as="div">
             <div className="rounded-[1.75rem] border border-[var(--tk-line)] bg-[var(--tk-surface)] p-7">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--tk-muted)]">Identity</p>
-              <h3 className="editable-display mt-4 text-xl font-medium tracking-[-0.02em]">{post.title}</h3>
               <ul className="mt-6 grid gap-3.5 text-sm">
                 {identityRows.map((row) => (
                   <li key={row.label}>
